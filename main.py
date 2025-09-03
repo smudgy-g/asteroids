@@ -1,3 +1,4 @@
+import sys
 import pygame
 from constants import *
 from player import Player
@@ -25,9 +26,15 @@ def main():
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
     asteroidfield = AsteroidField()
+
     while True:
         screen.fill("black")
         updatable.update(dt)
+
+        for a in asteroids:
+            if a.detect_collision(player):
+                print("Game over!")
+                sys.exit()
 
         for d in drawable:
             d.draw(screen)
