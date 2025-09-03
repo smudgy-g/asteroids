@@ -38,6 +38,13 @@ def main():
             if a.detect_collision(player):
                 print("Game over!")
                 sys.exit()
+        
+        for a in asteroids:
+            for m in missiles:
+                if a.detect_collision(m):
+                    a.split()
+                    m.kill()
+                
 
         for d in drawable:
             d.draw(screen)
